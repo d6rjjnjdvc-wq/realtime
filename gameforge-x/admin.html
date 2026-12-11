@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMEFORGE X &mdash; Yönetim Paneli</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+  <div id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
+      <span class="logo">GAME<span>FORGE</span>&nbsp;X</span>
+      <h1>Yönetici Girişi</h1>
+      <p class="login-hint">Devam etmek için yönetici şifresini gir.</p>
+      <input id="login-password" type="password" autocomplete="current-password" placeholder="Şifre" required />
+      <button class="btn btn-primary" type="submit">Giriş Yap</button>
+      <p id="login-error" class="form-error" hidden></p>
+      <a class="login-back" href="index.html">&larr; Siteye dön</a>
+    </form>
+  </div>
+
+  <div id="admin-panel" class="admin-panel" hidden>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <span class="logo">GAME<span>FORGE</span>&nbsp;X <small class="admin-tag">Yönetim</small></span>
+        <nav class="admin-tabs">
+          <button class="tab-link active" data-tab="durum">Durum Yönetimi</button>
+          <button class="tab-link" data-tab="kullanicilar">Kullanıcılar</button>
+          <button class="tab-link" data-tab="mesajlar">Mesajlar</button>
+          <button class="tab-link" data-tab="duyurular">Duyurular</button>
+          <button class="tab-link" data-tab="kontrol">Sunucu Kontrolü</button>
+        </nav>
+        <button id="logout-btn" class="btn btn-ghost">Çıkış</button>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <section id="tab-durum" class="admin-tab active">
+        <h2>Sunucu Durumu Yönetimi</h2>
+        <form id="status-form" class="admin-form">
+          <label class="check-row">
+            <input id="status-online" type="checkbox" />
+            <span>Sunucu çevrimiçi</span>
+          </label>
+          <label for="status-players">Çevrimiçi oyuncu</label>
+          <input id="status-players" type="number" min="0" required />
+          <label for="status-max">Maksimum slot</label>
+          <input id="status-max" type="number" min="1" required />
+          <label for="status-version">Sürüm</label>
+          <input id="status-version" type="text" required />
+          <label for="status-note">Durum notu (opsiyonel)</label>
+          <input id="status-note" type="text" maxlength="200" placeholder="Örn. Bakım 03:00'te" />
+          <button class="btn btn-primary" type="submit">Kaydet</button>
+          <p class="form-result" id="status-saved" hidden>Durum kaydedildi ve sitede yayında.</p>
+        </form>
+      </section>
+
+      <section id="tab-kullanicilar" class="admin-tab">
+        <h2>Kullanıcılar &amp; Hesaplar</h2>
+        <form id="account-form" class="admin-form">
+          <label for="account-name">Kullanıcı adı</label>
+          <input id="account-name" type="text" required maxlength="60" />
+          <label for="account-role">Rol</label>
+          <select id="account-role">
+            <option value="Oyuncu">Oyuncu</option>
+            <option value="Moderatör">Moderatör</option>
+            <option value="Admin">Admin</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Hesap Ekle</button>
+        </form>
+        <div id="account-list" class="record-list"></div>
+      </section>
+
+      <section id="tab-mesajlar" class="admin-tab">
+        <h2>Yetkililere Gönderilen Mesajlar</h2>
+        <p class="section-sub">Erişim formundan yetkililere özel gönderilen mesajlar.</p>
+        <div id="message-list" class="record-list"></div>
+      </section>
+
+      <section id="tab-duyurular" class="admin-tab">
+        <h2>Duyuru Yayımla</h2>
+        <form id="announcement-form" class="admin-form">
+          <label for="announcement-title">Başlık</label>
+          <input id="announcement-title" type="text" required maxlength="120" />
+          <label for="announcement-body">İçerik</label>
+          <textarea id="announcement-body" rows="5" required maxlength="3000"></textarea>
+          <button class="btn btn-primary" type="submit">Yayımla</button>
+          <p class="form-result" id="announcement-saved" hidden>Duyuru yayımlandı ve sitede görünüyor.</p>
+        </form>
+        <div id="announcement-admin-list" class="record-list"></div>
+      </section>
+
+      <section id="tab-kontrol" class="admin-tab">
+        <h2>Sunucu Kontrolü</h2>
+        <form id="control-form" class="admin-form">
+          <label class="check-row">
+            <input id="control-maintenance" type="checkbox" />
+            <span>Bakım modu (durum panelinde uyarı olarak görünür)</span>
+          </label>
+          <label for="control-motd">Günün mesajı (MOTD)</label>
+          <input id="control-motd" type="text" maxlength="200" placeholder="Örn. Hafta sonu çift XP!" />
+          <button class="btn btn-primary" type="submit">Kaydet</button>
+          <p class="form-result" id="control-saved" hidden>Sunucu ayarları güncellendi.</p>
+        </form>
+        <div class="danger-zone">
+          <h3>Tehlikeli Bölge</h3>
+          <p class="section-sub">Bu işlemler geri alınamaz.</p>
+          <div class="danger-actions">
+            <button id="wipe-messages" class="btn btn-danger">Mesajları Temizle</button>
+            <button id="wipe-accounts" class="btn btn-danger">Hesapları Temizle</button>
+            <button id="wipe-announcements" class="btn btn-danger">Duyuruları Temizle</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

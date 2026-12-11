@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GAMEFORGE X &mdash; Resmi Sunucu Sitesi</title>
-  <meta name="description" content="GAMEFORGE X resmi sunucu sitesi. Sunucu bilgileri, özellikler ve topluluk." />
+  <meta name="description" content="GAMEFORGE X resmi sunucu sitesi. Duyurular, sunucu durumu ve yetkililerle erişim." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,98 +12,72 @@
     <div class="container nav-inner">
       <a class="logo" href="#top">GAME<span>FORGE</span>&nbsp;X</a>
       <nav class="nav-links">
-        <a href="#sunucu-bilgileri">Sunucu Bilgileri</a>
-        <a href="#ozellikler">Özellikler</a>
-        <a href="#modlar">Oyun Modları</a>
-        <a href="#topluluk">Topluluk</a>
+        <a href="#duyurular">Duyurular</a>
+        <a href="#sunucu-durumu">Sunucu Durumu</a>
+        <a href="#yetkililerle-erisim">Yetkililerle Erişim</a>
       </nav>
-      <a class="btn btn-primary nav-cta" href="#sunucu-bilgileri">Hemen Katıl</a>
+      <a class="btn btn-ghost nav-cta" href="admin.html">Yönetim</a>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero hero-compact">
       <div class="container">
         <p class="hero-eyebrow">Resmi Sunucu Sitesi</p>
         <h1>GAMEFORGE <span class="accent">X</span></h1>
-        <p class="hero-sub">
-          Rakiplerini ez, efsaneni döv. GAMEFORGE X topluluğuna katıl ve sunucuda
-          yerini al.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#sunucu-bilgileri">Sunucuya Katıl</a>
-          <a class="btn btn-ghost" href="#ozellikler">Daha Fazla Bilgi</a>
-        </div>
       </div>
     </section>
 
-    <section id="sunucu-bilgileri" class="section">
+    <section id="sunucu-durumu" class="section">
       <div class="container">
-        <h2 class="section-title">Sunucu Bilgileri</h2>
-        <p class="section-sub">Bağlantı adresi, sürüm ve slot bilgileri burada yayımlanacak.</p>
-        <div class="server-info" aria-label="Sunucu bilgileri">
-          <!-- Sunucu bilgileri buraya eklenecek (şimdilik boş) -->
+        <h2 class="section-title">Sunucu Durumu</h2>
+        <p class="section-sub">Sunucunun anlık durumu</p>
+        <div class="status-panel" id="status-panel">
+          <div class="status-row">
+            <span class="status-label">Durum</span>
+            <span class="status-value"><span id="status-badge" class="badge">—</span></span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Çevrimiçi Oyuncu</span>
+            <span class="status-value" id="status-players">—</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Sürüm</span>
+            <span class="status-value" id="status-version">—</span>
+          </div>
+          <div class="status-row" id="status-note-row" hidden>
+            <span class="status-label">Not</span>
+            <span class="status-value" id="status-note"></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="ozellikler" class="section section-alt">
+    <section id="duyurular" class="section section-alt">
       <div class="container">
-        <h2 class="section-title">Özellikler</h2>
-        <p class="section-sub">GAMEFORGE X'i farklı kılanlar</p>
-        <div class="grid">
-          <article class="card">
-            <div class="card-icon">⚡</div>
-            <h3>Düşük Gecikme</h3>
-            <p>Optimize edilmiş altyapı ile akıcı, kesintisiz bir oyun deneyimi.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🛡️</div>
-            <h3>Adaletli Oyun</h3>
-            <p>Aktif moderasyon ve anti-cheat önlemleriyle temiz bir oyun ortamı.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🏆</div>
-            <h3>Turnuvalar</h3>
-            <p>Düzenli etkinlikler, ödüllü turnuvalar ve sezonluk liderlik tabloları.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🤝</div>
-            <h3>Canlı Topluluk</h3>
-            <p>Yardımsever oyuncular ve 7/24 destek ekibi her zaman yanınızda.</p>
-          </article>
-        </div>
+        <h2 class="section-title">Duyurular</h2>
+        <p class="section-sub">Özellik duyuruları ve güncellemeler</p>
+        <div id="announcement-list" class="announcement-list"></div>
       </div>
     </section>
 
-    <section id="modlar" class="section">
-      <div class="container">
-        <h2 class="section-title">Oyun Modları</h2>
-        <p class="section-sub">Her zevke uygun modlar</p>
-        <div class="grid grid-3">
-          <article class="card mode-card">
-            <h3>Klasik Mod</h3>
-            <p>Orijinal kurallarla, saf rekabet.</p>
-          </article>
-          <article class="card mode-card">
-            <h3>Rekabetçi Lig</h3>
-            <p>Sıralamana tırman, dereceni savun.</p>
-          </article>
-          <article class="card mode-card">
-            <h3>Etkinlik Modu</h3>
-            <p>Sezonluk özel etkinlikler ve sürprizler.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="topluluk" class="section section-alt">
-      <div class="container community">
-        <h2 class="section-title">Topluluğa Katıl</h2>
+    <section id="yetkililerle-erisim" class="section">
+      <div class="container contact-wrap">
+        <h2 class="section-title">Yetkililerle Erişim</h2>
         <p class="section-sub">
-          Duyurular, güncellemeler ve etkinlikler için bize katıl. Bağlantılar
-          yakında burada yayımlanacak.
+          Yetkililere özel olarak ulaşmak için formu doldur; mesajın doğrudan
+          yönetim paneline düşer ve yetkililere e-posta ile iletilir.
         </p>
+        <form id="contact-form" class="contact-form">
+          <label for="contact-name">Oyun içi adın</label>
+          <input id="contact-name" name="name" type="text" required maxlength="60" placeholder="Örn. ForgeMaster" />
+          <label for="contact-info">Dönüş adresi (e-posta veya Discord)</label>
+          <input id="contact-info" name="contact" type="text" required maxlength="120" placeholder="Örn. oyuncu@mail.com" />
+          <label for="contact-message">Mesajın</label>
+          <textarea id="contact-message" name="message" rows="5" required maxlength="2000" placeholder="Yetkililere iletmek istediğin konu..."></textarea>
+          <button class="btn btn-primary" type="submit">Mesajı Gönder</button>
+          <p id="contact-result" class="form-result" hidden></p>
+        </form>
       </div>
     </section>
   </main>
@@ -114,5 +88,7 @@
       <p>&copy; 2025 GAMEFORGE X. Tüm hakları saklıdır.</p>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
