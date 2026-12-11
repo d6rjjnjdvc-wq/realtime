@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMEFORGE X &mdash; Resmi Sunucu Sitesi</title>
+  <meta name="description" content="GAMEFORGE X resmi sunucu sitesi. Duyurular, sunucu durumu ve yetkililerle erişim." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="#top">GAME<span>FORGE</span>&nbsp;X</a>
+      <nav class="nav-links">
+        <a href="#duyurular">Duyurular</a>
+        <a href="#sunucu-durumu">Sunucu Durumu</a>
+        <a href="#yetkililerle-erisim">Yetkililerle Erişim</a>
+      </nav>
+      <a class="btn btn-ghost nav-cta" href="admin.html">Yönetim</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero hero-compact">
+      <div class="container">
+        <p class="hero-eyebrow">Resmi Sunucu Sitesi</p>
+        <h1>GAMEFORGE <span class="accent">X</span></h1>
+      </div>
+    </section>
+
+    <section id="sunucu-durumu" class="section">
+      <div class="container">
+        <h2 class="section-title">Sunucu Durumu</h2>
+        <p class="section-sub">Sunucunun anlık durumu</p>
+        <div class="status-panel" id="status-panel">
+          <div class="status-row">
+            <span class="status-label">Durum</span>
+            <span class="status-value"><span id="status-badge" class="badge">—</span></span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Çevrimiçi Oyuncu</span>
+            <span class="status-value" id="status-players">—</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Sürüm</span>
+            <span class="status-value" id="status-version">—</span>
+          </div>
+          <div class="status-row" id="status-note-row" hidden>
+            <span class="status-label">Not</span>
+            <span class="status-value" id="status-note"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="duyurular" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Duyurular</h2>
+        <p class="section-sub">Özellik duyuruları ve güncellemeler</p>
+        <div id="announcement-list" class="announcement-list"></div>
+      </div>
+    </section>
+
+    <section id="yetkililerle-erisim" class="section">
+      <div class="container contact-wrap">
+        <h2 class="section-title">Yetkililerle Erişim</h2>
+        <p class="section-sub">
+          Yetkililere özel olarak ulaşmak için formu doldur; mesajın doğrudan
+          yönetim paneline düşer ve yetkililere e-posta ile iletilir.
+        </p>
+        <form id="contact-form" class="contact-form">
+          <label for="contact-name">Oyun içi adın</label>
+          <input id="contact-name" name="name" type="text" required maxlength="60" placeholder="Örn. ForgeMaster" />
+          <label for="contact-info">Dönüş adresi (e-posta veya Discord)</label>
+          <input id="contact-info" name="contact" type="text" required maxlength="120" placeholder="Örn. oyuncu@mail.com" />
+          <label for="contact-message">Mesajın</label>
+          <textarea id="contact-message" name="message" rows="5" required maxlength="2000" placeholder="Yetkililere iletmek istediğin konu..."></textarea>
+          <button class="btn btn-primary" type="submit">Mesajı Gönder</button>
+          <p id="contact-result" class="form-result" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="logo logo-sm">GAME<span>FORGE</span>&nbsp;X</span>
+      <p>&copy; 2025 GAMEFORGE X. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
